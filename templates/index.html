@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Leftover Recipe Suggestor</title>
+  <meta name="description" content="Enter your leftover ingredients and instantly discover delicious recipes you can make right now. No waste, just great food." />
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+<div class="page-wrapper">
+
+  <!-- Animated background blobs -->
+  <div class="hero-bg" aria-hidden="true"></div>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <a href="/" class="logo" id="navbar-logo">
+      <span class="logo-icon">🍳</span>
+      Smart<span>Recipe</span>
+    </a>
+    <span class="nav-tagline">Turn leftovers into delicious meals</span>
+  </nav>
+
+  <!-- ── Hero ── -->
+  <section class="hero">
+    <div class="hero-badge">✨ AI-Powered Matching</div>
+    <h1 class="hero-title">
+      What can you cook with<br>
+      <span class="highlight">what you have?</span>
+    </h1>
+    <p class="hero-subtitle">
+      Enter your leftover ingredients and we'll instantly suggest recipes you can make right now — no grocery run needed.
+    </p>
+
+    <!-- Stats -->
+    <div class="stats-row" aria-label="App statistics">
+      <div class="stat-item">
+        <div class="stat-value">25+</div>
+        <div class="stat-label">Recipes</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value">40%</div>
+        <div class="stat-label">Min Match</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value">0</div>
+        <div class="stat-label">Wasted Food</div>
+      </div>
+    </div>
+
+    <!-- Input card -->
+    <div class="container">
+      <div class="input-card">
+        <h2>🥦 Enter Your Ingredients</h2>
+        <p>Type everything you have, separated by commas.</p>
+
+        {% if error %}
+        <div class="error-banner" role="alert">
+          <span>⚠️</span> {{ error }}
+        </div>
+        {% endif %}
+
+        <form id="ingredient-form" action="/suggest" method="POST" novalidate>
+          <div class="field-wrapper">
+            <span class="field-icon">🧺</span>
+            <input
+              type="text"
+              id="ingredients"
+              name="ingredients"
+              placeholder="e.g. tomato, garlic, pasta, egg…"
+              autocomplete="off"
+              spellcheck="false"
+              aria-label="Enter your leftover ingredients"
+            />
+          </div>
+
+          <!-- Quick-fill suggestion tags -->
+          <div class="hint-tags" id="hint-tags" aria-label="Quick ingredient suggestions">
+            <span class="hint-tag" tabindex="0">🍅 tomato</span>
+            <span class="hint-tag" tabindex="0">🧄 garlic</span>
+            <span class="hint-tag" tabindex="0">🥚 egg</span>
+            <span class="hint-tag" tabindex="0">🍝 pasta</span>
+            <span class="hint-tag" tabindex="0">🧅 onion</span>
+            <span class="hint-tag" tabindex="0">🍗 chicken</span>
+            <span class="hint-tag" tabindex="0">🧀 cheese</span>
+            <span class="hint-tag" tabindex="0">🍞 bread</span>
+            <span class="hint-tag" tabindex="0">🍚 rice</span>
+            <span class="hint-tag" tabindex="0">🥑 avocado</span>
+          </div>
+
+          <button type="submit" class="btn-submit" id="find-recipes-btn">
+            🔍 Find Recipes
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── How It Works ── -->
+  <section class="how-it-works">
+    <div class="container">
+      <h2 class="section-title">How It Works</h2>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-icon">📝</div>
+          <h3>List Ingredients</h3>
+          <p>Tell us what you have — any combination of leftovers, pantry staples, or fresh produce.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-icon">⚡</div>
+          <h3>Smart Matching</h3>
+          <p>Our algorithm scores every recipe and filters out poor matches — only ≥40% matches shown.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-icon">🏆</div>
+          <h3>Top Results</h3>
+          <p>Recipes ranked by match score. Top 3 are highlighted with missing ingredients clearly shown.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-icon">👨‍🍳</div>
+          <h3>Start Cooking</h3>
+          <p>Expand any recipe for step-by-step instructions and get cooking with what you have!</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>🍳 Smart Leftover Recipe Suggestor &mdash; Zero Waste, Maximum Flavour</p>
+  </footer>
+</div>
+
+<script>
+  /* ── Quick-fill tags ── */
+  const input = document.getElementById('ingredients');
+  document.querySelectorAll('.hint-tag').forEach(tag => {
+    const addTag = () => {
+      const ingredient = tag.textContent.replace(/^[^\w]*/, '').trim();
+      const current = input.value.split(',').map(s => s.trim()).filter(Boolean);
+      if (!current.includes(ingredient)) {
+        current.push(ingredient);
+        input.value = current.join(', ');
+        tag.style.background = 'var(--accent)';
+        tag.style.color = '#fff';
+        tag.style.borderColor = 'var(--accent)';
+      }
+    };
+    tag.addEventListener('click', addTag);
+    tag.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') addTag(); });
+  });
+
+  /* ── Submit button ripple ── */
+  const btn = document.getElementById('find-recipes-btn');
+  btn.addEventListener('click', function (e) {
+    const rect = btn.getBoundingClientRect();
+    const ripple = document.createElement('span');
+    ripple.className = 'ripple';
+    const size = Math.max(rect.width, rect.height);
+    ripple.style.cssText = `width:${size}px;height:${size}px;left:${e.clientX-rect.left-size/2}px;top:${e.clientY-rect.top-size/2}px`;
+    btn.appendChild(ripple);
+    ripple.addEventListener('animationend', () => ripple.remove());
+  });
+</script>
+</body>
+</html>

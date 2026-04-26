@@ -1,0 +1,277 @@
+[
+  {
+    "name": "Classic Tomato Pasta",
+    "ingredients": ["pasta", "tomato", "garlic", "olive oil", "basil", "salt", "pepper"],
+    "steps": [
+      "Boil pasta according to package instructions.",
+      "Sauté garlic in olive oil until golden.",
+      "Add diced tomatoes and cook for 10 minutes.",
+      "Toss with drained pasta, season with salt and pepper.",
+      "Garnish with fresh basil and serve."
+    ]
+  },
+  {
+    "name": "Vegetable Fried Rice",
+    "ingredients": ["rice", "egg", "carrot", "peas", "soy sauce", "garlic", "onion", "sesame oil"],
+    "steps": [
+      "Cook rice and let it cool.",
+      "Scramble eggs in a hot wok, then set aside.",
+      "Stir-fry garlic and onion until fragrant.",
+      "Add carrot and peas, cook for 3 minutes.",
+      "Add rice, soy sauce, and sesame oil, toss well.",
+      "Mix in eggs and serve hot."
+    ]
+  },
+  {
+    "name": "Chicken Stir Fry",
+    "ingredients": ["chicken", "broccoli", "bell pepper", "soy sauce", "garlic", "ginger", "sesame oil", "onion"],
+    "steps": [
+      "Slice chicken into thin strips.",
+      "Stir-fry chicken in hot oil until cooked.",
+      "Add garlic and ginger, cook for 1 minute.",
+      "Add vegetables and stir-fry for 5 minutes.",
+      "Pour in soy sauce and sesame oil, toss and serve."
+    ]
+  },
+  {
+    "name": "Potato Soup",
+    "ingredients": ["potato", "onion", "garlic", "butter", "milk", "chicken broth", "salt", "pepper", "cheese"],
+    "steps": [
+      "Sauté onion and garlic in butter until soft.",
+      "Add diced potatoes and chicken broth, boil until tender.",
+      "Mash potatoes partially for a creamy texture.",
+      "Stir in milk, salt, and pepper.",
+      "Serve topped with shredded cheese."
+    ]
+  },
+  {
+    "name": "Egg Fried Rice",
+    "ingredients": ["rice", "egg", "soy sauce", "garlic", "green onion", "sesame oil", "salt"],
+    "steps": [
+      "Heat oil in a wok and scramble the eggs.",
+      "Add garlic and cook until fragrant.",
+      "Add cold cooked rice and stir-fry for 3 minutes.",
+      "Pour soy sauce and sesame oil, mix well.",
+      "Garnish with green onion and serve."
+    ]
+  },
+  {
+    "name": "Avocado Toast",
+    "ingredients": ["bread", "avocado", "lemon", "salt", "pepper", "red pepper flakes", "egg"],
+    "steps": [
+      "Toast bread to desired crispiness.",
+      "Mash avocado with lemon juice, salt, and pepper.",
+      "Spread avocado mixture on toast.",
+      "Top with a poached or fried egg.",
+      "Sprinkle red pepper flakes and serve."
+    ]
+  },
+  {
+    "name": "Banana Pancakes",
+    "ingredients": ["banana", "egg", "flour", "milk", "baking powder", "butter", "sugar", "vanilla extract"],
+    "steps": [
+      "Mash banana in a bowl.",
+      "Mix in egg, milk, and vanilla extract.",
+      "Stir in flour, sugar, and baking powder.",
+      "Cook spoonfuls on a buttered skillet over medium heat.",
+      "Flip when bubbles form, cook until golden."
+    ]
+  },
+  {
+    "name": "Greek Salad",
+    "ingredients": ["cucumber", "tomato", "olive", "feta cheese", "red onion", "olive oil", "lemon", "oregano"],
+    "steps": [
+      "Chop cucumber, tomato, and red onion.",
+      "Combine all vegetables in a bowl.",
+      "Add olives and crumbled feta cheese.",
+      "Drizzle with olive oil and lemon juice.",
+      "Season with oregano and serve chilled."
+    ]
+  },
+  {
+    "name": "Mushroom Omelette",
+    "ingredients": ["egg", "mushroom", "butter", "cheese", "salt", "pepper", "onion"],
+    "steps": [
+      "Sauté mushrooms and onion in butter until soft.",
+      "Beat eggs with salt and pepper.",
+      "Pour eggs into the pan and cook on low heat.",
+      "Add mushroom filling and cheese.",
+      "Fold the omelette and serve hot."
+    ]
+  },
+  {
+    "name": "Tomato Soup",
+    "ingredients": ["tomato", "garlic", "onion", "butter", "cream", "basil", "salt", "pepper", "chicken broth"],
+    "steps": [
+      "Sauté onion and garlic in butter until soft.",
+      "Add chopped tomatoes and chicken broth, simmer for 20 minutes.",
+      "Blend until smooth.",
+      "Stir in cream, salt, and pepper.",
+      "Garnish with basil and serve hot."
+    ]
+  },
+  {
+    "name": "Grilled Cheese Sandwich",
+    "ingredients": ["bread", "cheese", "butter"],
+    "steps": [
+      "Butter one side of each bread slice.",
+      "Place cheese between the non-buttered sides.",
+      "Grill on a skillet over medium heat.",
+      "Flip when golden and cook the other side.",
+      "Slice and serve hot."
+    ]
+  },
+  {
+    "name": "Lemon Garlic Shrimp Pasta",
+    "ingredients": ["pasta", "shrimp", "garlic", "lemon", "butter", "olive oil", "parsley", "salt", "pepper"],
+    "steps": [
+      "Cook pasta and reserve some pasta water.",
+      "Sauté garlic in butter and olive oil.",
+      "Add shrimp and cook until pink.",
+      "Toss with pasta, lemon juice, and parsley.",
+      "Adjust consistency with pasta water, season and serve."
+    ]
+  },
+  {
+    "name": "Black Bean Tacos",
+    "ingredients": ["tortilla", "black beans", "cheese", "salsa", "lettuce", "avocado", "lime", "cumin", "garlic"],
+    "steps": [
+      "Warm tortillas in a dry skillet.",
+      "Season black beans with cumin and garlic, cook briefly.",
+      "Layer beans, cheese, salsa, and lettuce on tortillas.",
+      "Top with sliced avocado and a squeeze of lime.",
+      "Serve immediately."
+    ]
+  },
+  {
+    "name": "Spinach and Feta Quiche",
+    "ingredients": ["egg", "spinach", "feta cheese", "pie crust", "milk", "garlic", "onion", "salt", "pepper"],
+    "steps": [
+      "Preheat oven to 375°F.",
+      "Sauté spinach, garlic, and onion until wilted.",
+      "Whisk eggs with milk, salt, and pepper.",
+      "Mix in spinach and feta, pour into pie crust.",
+      "Bake for 35-40 minutes until set."
+    ]
+  },
+  {
+    "name": "Beef Tacos",
+    "ingredients": ["ground beef", "tortilla", "cheese", "salsa", "lettuce", "onion", "garlic", "cumin", "chili powder"],
+    "steps": [
+      "Cook ground beef with garlic and onion.",
+      "Season with cumin and chili powder.",
+      "Warm tortillas.",
+      "Fill with beef mixture, cheese, lettuce, and salsa.",
+      "Serve hot."
+    ]
+  },
+  {
+    "name": "Caprese Salad",
+    "ingredients": ["tomato", "mozzarella", "basil", "olive oil", "balsamic vinegar", "salt", "pepper"],
+    "steps": [
+      "Slice tomatoes and mozzarella.",
+      "Arrange alternating slices on a plate.",
+      "Tuck fresh basil leaves between slices.",
+      "Drizzle with olive oil and balsamic vinegar.",
+      "Season with salt and pepper."
+    ]
+  },
+  {
+    "name": "Garlic Butter Salmon",
+    "ingredients": ["salmon", "garlic", "butter", "lemon", "parsley", "salt", "pepper", "olive oil"],
+    "steps": [
+      "Season salmon with salt and pepper.",
+      "Sear in olive oil until golden on both sides.",
+      "Add butter and garlic, baste the salmon.",
+      "Finish with lemon juice and parsley.",
+      "Serve immediately."
+    ]
+  },
+  {
+    "name": "Chana Masala",
+    "ingredients": ["chickpeas", "tomato", "onion", "garlic", "ginger", "cumin", "coriander", "turmeric", "garam masala", "oil"],
+    "steps": [
+      "Sauté onion in oil until golden.",
+      "Add garlic and ginger, cook 1 minute.",
+      "Add spices and cook until fragrant.",
+      "Add tomatoes and cook until soft.",
+      "Stir in chickpeas, simmer 15 minutes and serve."
+    ]
+  },
+  {
+    "name": "Vegetable Omelette",
+    "ingredients": ["egg", "bell pepper", "onion", "tomato", "salt", "pepper", "butter", "cheese"],
+    "steps": [
+      "Dice bell pepper, onion, and tomato.",
+      "Sauté vegetables in butter until soft.",
+      "Beat eggs with salt and pepper, pour over vegetables.",
+      "Cook on low heat, add cheese on top.",
+      "Fold and serve hot."
+    ]
+  },
+  {
+    "name": "Minestrone Soup",
+    "ingredients": ["pasta", "tomato", "zucchini", "carrot", "celery", "onion", "garlic", "kidney beans", "chicken broth", "basil", "olive oil"],
+    "steps": [
+      "Sauté onion, garlic, carrot, and celery in olive oil.",
+      "Add tomatoes and broth, bring to a boil.",
+      "Add zucchini, beans, and pasta.",
+      "Simmer until pasta is cooked through.",
+      "Season with basil, salt, and pepper."
+    ]
+  },
+  {
+    "name": "Garlic Bread",
+    "ingredients": ["bread", "butter", "garlic", "parsley", "salt"],
+    "steps": [
+      "Preheat oven to 375°F.",
+      "Mix softened butter with minced garlic, parsley, and salt.",
+      "Spread mixture on sliced bread.",
+      "Bake for 10-12 minutes until golden.",
+      "Serve hot."
+    ]
+  },
+  {
+    "name": "Tuna Salad",
+    "ingredients": ["tuna", "mayonnaise", "celery", "onion", "lemon", "salt", "pepper", "bread"],
+    "steps": [
+      "Drain and flake canned tuna.",
+      "Mix with mayonnaise, diced celery, and onion.",
+      "Add lemon juice, salt, and pepper.",
+      "Serve on bread or lettuce cups.",
+      "Chill before serving if preferred."
+    ]
+  },
+  {
+    "name": "Lentil Dal",
+    "ingredients": ["lentil", "tomato", "onion", "garlic", "ginger", "turmeric", "cumin", "butter", "salt", "water"],
+    "steps": [
+      "Boil lentils in salted water until soft.",
+      "Sauté onion, garlic, and ginger in butter.",
+      "Add tomatoes and spices, cook until reduced.",
+      "Mix in cooked lentils and simmer 10 minutes.",
+      "Serve hot with rice or bread."
+    ]
+  },
+  {
+    "name": "French Toast",
+    "ingredients": ["bread", "egg", "milk", "vanilla extract", "cinnamon", "butter", "sugar"],
+    "steps": [
+      "Whisk eggs with milk, vanilla extract, cinnamon, and sugar.",
+      "Dip bread slices into the egg mixture.",
+      "Cook on a buttered skillet until golden on both sides.",
+      "Serve warm with syrup or fresh fruit."
+    ]
+  },
+  {
+    "name": "Cucumber Raita",
+    "ingredients": ["cucumber", "yogurt", "mint", "cumin", "salt", "pepper"],
+    "steps": [
+      "Grate or finely dice cucumber.",
+      "Mix into yogurt along with chopped mint.",
+      "Season with cumin, salt, and pepper.",
+      "Chill for 15 minutes.",
+      "Serve as a side dish or condiment."
+    ]
+  }
+]

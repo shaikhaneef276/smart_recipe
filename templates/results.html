@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Recipe Suggestions — Smart Leftover Recipe Suggestor</title>
+  <meta name="description" content="Recipe suggestions based on your available ingredients." />
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+<div class="page-wrapper">
+
+  <div class="hero-bg" aria-hidden="true"></div>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <a href="/" class="logo" id="navbar-logo">
+      <span class="logo-icon">🍳</span>
+      Smart<span>Recipe</span>
+    </a>
+    <span class="nav-tagline">Turn leftovers into delicious meals</span>
+  </nav>
+
+  <!-- ── Results header ── -->
+  <header class="results-header">
+    <h1 class="results-title">
+      {% if results %}
+        🎉 Found {{ results|length }} Recipe{{ 's' if results|length != 1 }}
+      {% else %}
+        😕 No Matches Found
+      {% endif %}
+    </h1>
+    <p class="results-subtitle">
+      {% if results %}
+        Based on your <strong>{{ user_ingredients|length }}</strong> ingredient{{ 's' if user_ingredients|length != 1 }}
+        — sorted by best match
+      {% else %}
+        Try adding more ingredients or different ones
+      {% endif %}
+    </p>
+  </header>
+
+  <!-- ── Ingredient pills ── -->
+  <div class="user-ingredients" aria-label="Your ingredients">
+    {% for ing in user_ingredients %}
+      <span class="ing-pill">{{ ing }}</span>
+    {% endfor %}
+  </div>
+
+  {% if not results %}
+  <!-- ── No results state ── -->
+  <div class="no-results">
+    <div class="no-icon">🧺</div>
+    <h2>No recipes matched your ingredients</h2>
+    <p>We require at least a 40% ingredient match. Try adding more items from your kitchen!</p>
+    <a href="/" class="btn-back" id="try-again-btn">← Try Again</a>
+  </div>
+
+  {% else %}
+  <!-- ── Recipe cards ── -->
+  <main class="results-grid" id="results-grid">
+    {% for recipe in results %}
+    {% set rank = loop.index %}
+    {% set score = recipe.score %}
+
+    <article
+      class="recipe-card {% if rank <= 3 %}top-match{% endif %}"
+      id="recipe-card-{{ rank }}"
+      aria-label="{{ recipe.name }}"
+    >
+      <!-- Card header -->
+      <div class="card-header">
+        <!-- Rank badge -->
+        <span class="recipe-rank
+          {% if rank == 1 %}rank-gold
+          {% elif rank == 2 %}rank-silver
+          {% elif rank == 3 %}rank-bronze
+          {% else %}rank-other{% endif %}">
+          {% if rank == 1 %}🥇 Best Match
+          {% elif rank == 2 %}🥈 2nd Place
+          {% elif rank == 3 %}🥉 3rd Place
+          {% else %}#{{ rank }}{% endif %}
+        </span>
+
+        <h2 class="recipe-name">{{ recipe.name }}</h2>
+
+        <!-- Score -->
+        <div class="score-block">
+          <span class="score-pct
+            {% if score >= 75 %}high
+            {% elif score >= 50 %}medium
+            {% else %}low{% endif %}">
+            {{ score }}%
+          </span>
+          <span class="score-label">match</span>
+          <div class="progress-bar-track" role="progressbar" aria-valuenow="{{ score }}" aria-valuemin="0" aria-valuemax="100">
+            <div class="progress-bar-fill
+              {% if score >= 75 %}fill-high
+              {% elif score >= 50 %}fill-medium
+              {% else %}fill-low{% endif %}"
+              style="width: {{ score }}%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card body -->
+      <div class="card-body">
+
+        <!-- Matched ingredients -->
+        {% if recipe.matched %}
+        <div class="ingredient-section">
+          <h4>✅ Matched ingredients ({{ recipe.matched|length }})</h4>
+          <div class="ingredient-pills">
+            {% for ing in recipe.matched %}
+              <span class="pill pill-match">{{ ing }}</span>
+            {% endfor %}
+          </div>
+        </div>
+        {% endif %}
+
+        <!-- Missing ingredients -->
+        {% if recipe.missing %}
+        <div class="ingredient-section">
+          <h4>❌ Missing ingredients ({{ recipe.missing|length }})</h4>
+          <div class="ingredient-pills">
+            {% for ing in recipe.missing %}
+              <span class="pill pill-missing">{{ ing }}</span>
+            {% endfor %}
+          </div>
+        </div>
+        {% else %}
+        <div class="ingredient-section">
+          <h4>🌟 You have everything!</h4>
+          <p style="font-size:0.85rem;color:var(--green);">All required ingredients are available.</p>
+        </div>
+        {% endif %}
+
+        <!-- Steps accordion -->
+        <button
+          class="steps-toggle"
+          id="steps-btn-{{ rank }}"
+          aria-expanded="false"
+          aria-controls="steps-list-{{ rank }}"
+          onclick="toggleSteps({{ rank }})"
+        >
+          📋 View Steps <span class="arrow">▼</span>
+        </button>
+
+        <ol class="steps-list" id="steps-list-{{ rank }}" aria-hidden="true">
+          {% for step in recipe.steps %}
+            <li>
+              <span class="step-num">{{ loop.index }}</span>
+              <span>{{ step }}</span>
+            </li>
+          {% endfor %}
+        </ol>
+
+      </div><!-- /card-body -->
+    </article>
+    {% endfor %}
+  </main>
+
+  <!-- ── Action buttons ── -->
+  <div class="actions-bar">
+    <a href="/" class="btn-back" id="back-home-btn">← Back to Home</a>
+    <form action="/suggest" method="POST" style="display:inline;">
+      <input type="hidden" name="ingredients" value="{{ raw_input }}" />
+      <button type="submit" class="btn-submit" id="retry-btn"
+        style="width:auto;padding:13px 28px;font-size:0.95rem;">
+        🔄 Search Again
+      </button>
+    </form>
+  </div>
+  {% endif %}
+
+  <footer>
+    <p>🍳 Smart Leftover Recipe Suggestor &mdash; Zero Waste, Maximum Flavour</p>
+  </footer>
+</div>
+
+<script>
+  /* ── Steps accordion ── */
+  function toggleSteps(rank) {
+    const btn  = document.getElementById('steps-btn-' + rank);
+    const list = document.getElementById('steps-list-' + rank);
+    const open = list.classList.toggle('open');
+    btn.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', open);
+    list.setAttribute('aria-hidden', !open);
+  }
+
+  /* ── Animate progress bars on load ── */
+  window.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('.progress-bar-fill').forEach(bar => {
+      const target = bar.style.width;
+      bar.style.width = '0%';
+      requestAnimationFrame(() => {
+        setTimeout(() => { bar.style.width = target; }, 100);
+      });
+    });
+  });
+</script>
+</body>
+</html>
